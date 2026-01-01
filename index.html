@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daily Attendance</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f3;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    button {
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .complete {
+      background-color: #28a745;
+    }
+    .incomplete {
+      background-color: #dc3545;
+    }
+    ul {
+      margin-top: 20px;
+      background: white;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    li {
+      padding: 6px;
+      border-bottom: 1px solid #ddd;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>📅 Daily Attendance</h2>
+
+  <p><b>Date:</b> <span id="date"></span></p>
+
+  <input type="text" id="name" placeholder="Enter Name">
+
+  <button class="complete" onclick="addEntry('COMPLETE')">
+    ✅ COMPLETE
+  </button>
+
+  <button class="incomplete" onclick="addEntry('INCOMPLETE')">
+    ❌ INCOMPLETE
+  </button>
+
+  <ul id="list"></ul>
+
+<script>
+  document.getElementById("date").innerText =
+    new Date().toLocaleDateString();
+
+  let list = document.getElementById("list");
+
+  function addEntry(status) {
+    let name = document.getElementById("name").value;
+
+    if (name === "") {
+      alert("Please enter name");
+      return;
+    }
+
+    let time = new Date().toLocaleTimeString();
+    let date = new Date().toLocaleDateString();
+
+    let record = name + " - " + status + " - " + time + " - " + date;
+
+    let li = document.createElement("li");
+    li.innerText = record;
+    list.appendChild(li);
+
+    saveData(record);
+    document.getElementById("name").value = "";
+  }
+
+  function saveData(data) {
+    let old = localStorage.getItem("dailyAttendance");
+    let updated = old ? old + "|" + data : data;
+    localStorage.setItem("dailyAttendance", updated);
+  }
+
+  function loadData() {
+    let saved = localStorage.getItem("dailyAttendance");
+    if (saved) {
+      saved.split("|").forEach(item => {
+        let li = document.createElement("li");
+        li.innerText = item;
+        list.appendChild(li);
+      });
+    }
+  }
+
+  loadData();
+</script>
+
+</body>
+</html>
